@@ -1,0 +1,304 @@
+body {
+  background: #222;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  overflow: hidden; /* Prevent scrollbars during shake */
+}
+
+/* Galaxy theme background (CSS-only) */
+body::before, body::after {
+  content: '';
+  position: fixed;
+  left: 0; top: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+/* Nebula layer */
+body::before {
+  background:
+    radial-gradient(800px 500px at 20% 30%, rgba(120, 30, 180, 0.18), transparent 70%),
+    radial-gradient(700px 400px at 80% 20%, rgba(30, 160, 200, 0.15), transparent 70%),
+    radial-gradient(900px 600px at 60% 80%, rgba(255, 120, 40, 0.10), transparent 70%);
+  filter: blur(6px) saturate(120%);
+  animation: nebulaMove 60s linear infinite;
+}
+/* Stars layer */
+body::after {
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,0.9) 50%, transparent 51%),
+    radial-gradient(2px 2px at 30% 70%, rgba(255,255,255,0.8) 50%, transparent 51%),
+    radial-gradient(2px 2px at 60% 40%, rgba(255,255,255,0.8) 50%, transparent 51%),
+    radial-gradient(2px 2px at 85% 65%, rgba(255,255,255,0.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 15% 85%, rgba(255,255,255,0.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 55% 15%, rgba(255,255,255,0.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 75% 55%, rgba(255,255,255,0.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 40% 90%, rgba(255,255,255,0.5) 50%, transparent 51%);
+  background-repeat: repeat;
+  background-size: 400px 400px;
+  opacity: 0.9;
+  animation: starsDrift 90s linear infinite;
+}
+
+@keyframes nebulaMove {
+  0% { transform: translate3d(0,0,0) scale(1); }
+  50% { transform: translate3d(-2%, -2%, 0) scale(1.03); }
+  100% { transform: translate3d(0,0,0) scale(1); }
+}
+@keyframes starsDrift {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 800px; }
+}
+
+h1 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+  text-shadow: 4px 4px 0px #000;
+}
+
+#gameContainer {
+  position: relative;
+  width: 640px;
+  height: 480px;
+  background: #111;
+  border: 4px solid #fff;
+  box-sizing: content-box;
+}
+
+#board {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 640px;
+  height: 480px;
+  display: grid;
+  grid-template-columns: repeat(16, 40px);
+  grid-template-rows: repeat(12, 40px);
+}
+
+.tile {
+  width: 40px;
+  height: 40px;
+}
+.tile.wall {
+  background: linear-gradient(#aaa, #555);
+}
+.tile.block {
+  background: #c49a6c;
+  box-shadow: inset 3px 3px 0 #a07b56;
+}
+
+.layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 640px;
+  height: 480px;
+  pointer-events: none;
+}
+
+.powerup, .bomb, .explosion, .player, .nameTag {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+}
+.powerup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #222;
+  font: 16px 'VT323', monospace;
+}
+.bomb {
+  border-radius: 50%;
+  background: #222;
+}
+.explosion {
+  background: orange;
+  opacity: 0.9;
+}
+.player {
+  box-sizing: border-box;
+}
+.player .body {
+  position: absolute;
+  left: 8px;
+  top: 6px;
+  width: 24px;
+  height: 28px;
+}
+.player .legL, .player .legR {
+  position: absolute;
+  top: 34px;
+  width: 10px;
+  height: 6px;
+  background: #333;
+}
+.player .legL { left: 6px; }
+.player .legR { left: 24px; }
+.player .eyeL, .player .eyeR {
+  position: absolute;
+  top: 14px;
+  width: 6px;
+  height: 6px;
+  background: #fff;
+}
+.player .eyeL { left: 12px; }
+.player .eyeR { left: 22px; }
+.player .pupilL, .player .pupilR {
+  position: absolute;
+  top: 16px;
+  width: 2px;
+  height: 2px;
+  background: #000;
+}
+.player .pupilL { left: 14px; }
+.player .pupilR { left: 24px; }
+
+.nameTag {
+  position: absolute;
+  width: 40px;
+  height: 16px;
+  top: -12px;
+  left: 0;
+  text-align: center;
+  color: #fff;
+  font: 18px 'VT323', monospace;
+}
+
+#hud {
+  width: 100%;
+  min-height: 64px;
+  background: rgba(17,17,17,0.85);
+  border: 4px solid #fff;
+  box-sizing: border-box;
+  padding: 8px;
+  margin-top: 12px;
+}
+#hud .hearts {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+#hud .heart {
+  width: 14px;
+  height: 14px;
+  background: #555;
+  clip-path: polygon(50% 80%, 0% 30%, 20% 0%, 50% 20%, 80% 0%, 100% 30%);
+}
+#hud .heart.filled { background: #e53935; }
+#hud .row { display: flex; align-items: center; gap: 12px; }
+#hud .dot { width: 14px; height: 14px; border-radius: 50%; background: #ffeb3b; }
+#hud .bombIcon { width: 14px; height: 14px; background: #222; border-radius: 50%; position: relative; }
+#hud .bombIcon::after { content: ''; position: absolute; width: 2px; height: 5px; left: 6px; top: -4px; background: #fff; }
+#hud .flame { width: 12px; height: 16px; background: #ff5722; clip-path: polygon(50% 0%, 65% 20%, 60% 60%, 50% 100%, 40% 60%, 35% 20%); }
+
+#statusOverlay {
+  position: absolute;
+  left: 0; top: 0; width: 640px; height: 480px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  pointer-events: none;
+}
+
+.shake {
+  animation: shake 0.3s cubic-bezier(.36,.07,.19,.97) both;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes shake {
+  10%, 90% {
+    transform: translate3d(-1px, 0, 0);
+  }
+  20%, 80% {
+    transform: translate3d(2px, 0, 0);
+  }
+  30%, 50%, 70% {
+    transform: translate3d(-4px, 0, 0);
+  }
+  40%, 60% {
+    transform: translate3d(4px, 0, 0);
+  }
+}
+
+
+/* General UI element styling */
+button, input {
+    font-family: 'VT323', monospace;
+    font-size: 20px;
+    border-radius: 0;
+    border: 2px solid #fff;
+    background: #222;
+    color: #fff;
+    padding: 8px 12px;
+    box-shadow: 4px 4px 0px #000;
+    margin: 4px;
+}
+
+button:hover {
+    background: #333;
+    cursor: pointer;
+}
+
+button:active {
+    box-shadow: 1px 1px 0px #000;
+    transform: translate(3px, 3px);
+}
+
+input {
+    box-shadow: none;
+}
+
+input:focus {
+    outline: none;
+    border-color: #ffeb3b;
+}
+
+/* Specific UI adjustments */
+#homeScreenOverlay button, #homeScreenOverlay input {
+    font-size: 1.5rem;
+}
+
+#chatWrapper {
+    width: 640px;
+    box-sizing: border-box;
+}
+
+#chatBox {
+    background: #111;
+    border: 4px solid #fff;
+    height: 120px;
+    overflow-y: scroll;
+    padding: 8px;
+    margin-top: 16px;
+    box-sizing: border-box;
+}
+
+#chatInput {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 8px;
+    border: 4px solid #fff;
+}
+
+/* Scrollbar styling for a retro feel */
+::-webkit-scrollbar {
+    width: 16px;
+}
+::-webkit-scrollbar-track {
+    background: #222;
+}
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border: 2px solid #222;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #aaa;
+}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boomberman Dom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="gameWrapper" style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;">
+    <h1>Boomberman Dom</h1>
+    <div id="gameContainer">
+      <div id="board" role="grid" aria-label="Game board"></div>
+      <div id="layer-powerups" class="layer" aria-hidden="true"></div>
+      <div id="layer-bombs" class="layer" aria-hidden="true"></div>
+      <div id="layer-explosions" class="layer" aria-hidden="true"></div>
+      <div id="layer-players" class="layer" aria-hidden="true"></div>
+      <div id="statusOverlay" aria-live="polite"></div>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html> 
